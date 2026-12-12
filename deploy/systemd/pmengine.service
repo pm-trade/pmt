@@ -10,7 +10,7 @@
 
 [Unit]
 Description=pmengine — Polymarket up/down trading engine
-Documentation=file:///var/home/hunter/Desktop/code/pmt/deploy/systemd/README.md
+Documentation=file:///var/home/hunter/Desktop/code/trading/pmt/deploy/systemd/README.md
 After=network-online.target
 Wants=network-online.target
 # Give up after 5 failures in 5 minutes rather than crash-loop into the
@@ -21,12 +21,12 @@ StartLimitBurst=5
 
 [Service]
 Type=simple
-WorkingDirectory=/var/home/hunter/Desktop/code/pmt/pmengine
+WorkingDirectory=/var/home/hunter/Desktop/code/trading/pmt/pmengine
 # cli.py passes this per-launch; the engine's own default is 1000ms, which
 # silently runs updown's 50ms latency model 20x slow (see config.rs).
 Environment=PMENGINE_TICK_INTERVAL_MS=50
-ExecStart=/var/home/hunter/Desktop/code/pmt/pmengine/target/release/pmengine \
-    --env-file /var/home/hunter/Desktop/code/pmt/.env \
+ExecStart=/var/home/hunter/Desktop/code/trading/pmt/pmengine/target/release/pmengine \
+    --env-file /var/home/hunter/Desktop/code/trading/pmt/.env \
     run updown --skip-warmup
 
 # Crash/wedge -> come back and recover the arms from

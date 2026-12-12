@@ -39,6 +39,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 import sys
 from collections import defaultdict
@@ -1258,7 +1259,10 @@ def engine() -> None:
     pass
 
 
-_ENGINE_ROOT = "/var/home/hunter/Desktop/code/pmt/pmengine"
+# The repo root, from this file (pmtrader/ is installed editable): the checkout may sit
+# anywhere under the code folder (e.g. ~/Desktop/code/trading/pmt).
+_PMT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_ENGINE_ROOT = f"{_PMT_ROOT}/pmengine"
 _ENGINE_STATE = "/var/home/hunter/.pmt/engine"
 
 
@@ -1283,7 +1287,7 @@ def engine_start(strategies: tuple[str, ...], tick_ms: int) -> None:
     pidfile = f"{_ENGINE_STATE}/pmengine.pid"
     log = f"{_ENGINE_STATE}/engine-{datetime.now().strftime('%Y%m%d-%H%M%S')}.log"
     env = {**os.environ, "PMENGINE_TICK_INTERVAL_MS": str(tick_ms)}
-    cmd = [_engine_bin(), "--env-file", "/var/home/hunter/Desktop/code/pmt/.env",
+    cmd = [_engine_bin(), "--env-file", f"{_PMT_ROOT}/.env",
            "run", *(strategies or ("updown",)), "--skip-warmup"]
     with open(log, "ab") as lf:
         proc = subprocess.Popen(cmd, stdout=lf, stderr=lf, env=env, start_new_session=True)

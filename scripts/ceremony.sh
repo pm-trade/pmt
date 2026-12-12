@@ -36,13 +36,13 @@
 
 set -euo pipefail
 
-# ---------- fixed locations (never derived from cwd) ----------
-PMT_ROOT="/var/home/hunter/Desktop/code/pmt"
+# ---------- fixed locations (never derived from cwd: from this script's own path) ----------
+PMT_ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
 PMENGINE_DIR="$PMT_ROOT/pmengine"
 SUB_DIR="$PMENGINE_DIR/src/strategies/private"
 FIXTURES_DIR="$SUB_DIR/fixtures"
 PMTRADER_DIR="$PMT_ROOT/pmtrader"
-VAULT_ROOT="/var/home/hunter/Desktop/code/pmt-alpha"
+VAULT_ROOT="$(dirname "$PMT_ROOT")/pmt-alpha"   # its sibling checkout
 LOG_ROOT="$PMT_ROOT/logs/ceremony"
 
 # fixtures/ holds one committed JSON fixture per characterized window plus a

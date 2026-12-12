@@ -9,13 +9,13 @@
 
 [Unit]
 Description=pmt corpus backup — ~/.pmt corpus + tapes to S3
-Documentation=file:///var/home/hunter/Desktop/code/pmt/deploy/systemd/README.md
+Documentation=file:///var/home/hunter/Desktop/code/trading/pmt/deploy/systemd/README.md
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/var/home/hunter/Desktop/code/pmt/scripts/pmt-backup.sh
+ExecStart=/var/home/hunter/Desktop/code/trading/pmt/scripts/pmt-backup.sh
 
 # The engine is live while this runs. Reading 250MB off the same disk it is
 # appending tapes to must never be the reason a fire missed its tick.
