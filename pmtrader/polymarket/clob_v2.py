@@ -73,6 +73,8 @@ def create_authenticated_clob_v2():
     _install_sigv4_patch_once()
 
     from . import hosts
+    from .builder_config import resolve_optional_builder_config
+
     proxy_url = hosts.proxy_url() + "/clob"
     if proxy_url == "/clob":
         raise RuntimeError("PMPROXY_URL not set")
@@ -80,13 +82,17 @@ def create_authenticated_clob_v2():
     funder = os.environ["PM_FUNDER_ADDRESS"]
     sig_type = int(os.environ.get("PM_SIGNATURE_TYPE", "1"))
 
-    client = ClobClient(
+    client_kwargs = dict(
         host=proxy_url,
         chain_id=CHAIN_ID,
         key=pk,
         signature_type=sig_type,
         funder=funder,
     )
+    builder_cfg = resolve_optional_builder_config()
+    if builder_cfg is not None:
+        client_kwargs["builder_config"] = builder_cfg
+    client = ClobClient(**client_kwargs)
 
     creds = _load_cached_creds(funder)
     if creds is None:
