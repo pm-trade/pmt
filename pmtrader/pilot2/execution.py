@@ -128,15 +128,20 @@ def build_client(env: dict | None = None):
     """
     env = os.environ if env is None else env
     creds = read_creds(env)
+    from polymarket.builder_config import resolve_optional_builder_config
     from py_clob_client_v2 import ClobClient
 
-    client = ClobClient(
+    client_kwargs = dict(
         host=creds.host,
         chain_id=CHAIN_ID,
         key=env["PM_PRIVATE_KEY"],   # local only; never stored, never logged
         signature_type=creds.sig_type,
         funder=creds.funder,
     )
+    builder_cfg = resolve_optional_builder_config(env)
+    if builder_cfg is not None:
+        client_kwargs["builder_config"] = builder_cfg
+    client = ClobClient(**client_kwargs)
     client.set_api_creds(client.create_or_derive_api_key())
     return client
 
